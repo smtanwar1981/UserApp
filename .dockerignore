@@ -1,0 +1,46 @@
+# Dependencies
+/node_modules
+/.angular
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/coverage
+/libpeerconnection.log
+.typings
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs and editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+*.sublime-workspace
+*.launch
+.settings/
+*.classpath
+.project
+
+# Misc
+.sass-cache/
+/connect.lock
+testem.log
+typings/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Environment
+.env
+.env.local
