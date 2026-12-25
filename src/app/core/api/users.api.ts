@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { APP_CONFIG } from '../config/app-config';
+import { RuntimeConfigService } from '../config/runtime-config.service';
 import {
   CreateUserRequest,
   PagedResult,
@@ -12,7 +12,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class UsersApi {
   private readonly http = inject(HttpClient);
-  private readonly config = inject(APP_CONFIG);
+  private readonly runtimeConfig = inject(RuntimeConfigService);
 
   searchUsers(
     query: string,
@@ -24,14 +24,14 @@ export class UsersApi {
       params['q'] = query;
     }
     return this.http.get<PagedResult<UserResponse>>(
-      `${this.config.apiBaseUrl}/api/users`,
+      `${this.runtimeConfig.apiBaseUrl()}/api/users`,
       { params }
     );
   }
 
   getUser(id: string): Observable<UserResponse> {
     return this.http.get<UserResponse>(
-      `${this.config.apiBaseUrl}/api/users/${id}`
+      `${this.runtimeConfig.apiBaseUrl()}/api/users/${id}`
     );
   }
 
@@ -40,11 +40,11 @@ export class UsersApi {
     idempotencyKey: string
   ): Observable<UserResponse> {
     return this.http.post<UserResponse>(
-      `${this.config.apiBaseUrl}/api/users`,
+      `${this.runtimeConfig.apiBaseUrl()}/api/users`,
       payload,
       {
         headers: {
-          'X-Api-Key': this.config.apiKey,
+          'X-Api-Key': this.runtimeConfig.apiKey(),
           'Idempotency-Key': idempotencyKey,
         },
       }
@@ -53,11 +53,11 @@ export class UsersApi {
 
   updateUser(id: string, payload: UpdateUserRequest): Observable<UserResponse> {
     return this.http.put<UserResponse>(
-      `${this.config.apiBaseUrl}/api/users/${id}`,
+      `${this.runtimeConfig.apiBaseUrl()}/api/users/${id}`,
       payload,
       {
         headers: {
-          'X-Api-Key': this.config.apiKey,
+          'X-Api-Key': this.runtimeConfig.apiKey(),
         },
       }
     );
@@ -65,10 +65,10 @@ export class UsersApi {
 
   deleteUser(id: string): Observable<void> {
     return this.http.delete<void>(
-      `${this.config.apiBaseUrl}/api/users/${id}`,
+      `${this.runtimeConfig.apiBaseUrl()}/api/users/${id}`,
       {
         headers: {
-          'X-Api-Key': this.config.apiKey,
+          'X-Api-Key': this.runtimeConfig.apiKey(),
         },
       }
     );

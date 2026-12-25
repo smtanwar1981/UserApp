@@ -3,21 +3,21 @@ import {
   HttpErrorResponse,
 } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { APP_CONFIG } from '../config/app-config';
+import { RuntimeConfigService } from '../config/runtime-config.service';
 import { ApiError } from '../errors/api-error.model';
 import { AppLogger } from '../logging/app-logger';
 import { catchError, throwError } from 'rxjs';
 
 export const httpInterceptor: HttpInterceptorFn = (req, next) => {
-  const config = inject(APP_CONFIG);
+  const runtimeConfig = inject(RuntimeConfigService);
   const logger = inject(AppLogger);
 
   const method = req.method.toUpperCase();
   const isWrite = method === 'POST' || method === 'PUT' || method === 'DELETE';
 
   let headers = req.headers;
-  if (isWrite && config.apiKey) {
-    headers = headers.set('X-Api-Key', config.apiKey);
+  if (isWrite && runtimeConfig.apiKey()) {
+    headers = headers.set('X-Api-Key', runtimeConfig.apiKey());
   }
 
   const authReq = req.clone({ headers });
