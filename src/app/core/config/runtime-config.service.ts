@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 
+// Runtime configuration loaded from /assets/runtime-config.json at app startup.
 export interface RuntimeConfig {
   apiBaseUrl: string;
   apiKey: string;
