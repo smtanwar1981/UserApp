@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://userapi-alb-98652f6c2faf488c.elb.localhost.floci.io',
+  apiBaseUrl: '',
   apiKey: '',
   defaultPageSize: 20,
   retryAttempts: 3,
