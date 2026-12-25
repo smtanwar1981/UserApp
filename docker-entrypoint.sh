@@ -8,3 +8,4 @@ sed "s|\${API_BASE_URL}|${API_BASE_URL:-}|g" \
 
 # Execute the command passed to the container (default: nginx)
 exec "$@"
+
