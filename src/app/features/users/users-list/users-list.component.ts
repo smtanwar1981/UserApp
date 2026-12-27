@@ -42,7 +42,7 @@ import { ConfirmDialogComponent } from '../shared/confirm-dialog/confirm-dialog.
       ></app-user-table>
 
       <div *ngIf="store.users()" class="pagination">
-        <button type="button" (click)="store.prevPage()" [disabled]="store.page() === 1">Previous</button>
+        <button type="button" (click)="store.prevPage()" [disabled]="store.page() === 1">Back</button>
         <span>Page {{ store.page() }} of {{ store.users()?.totalPages }}</span>
         <button type="button" (click)="store.nextPage()" [disabled]="store.page() >= (store.users()?.totalPages ?? 0)">Next</button>
       </div>
