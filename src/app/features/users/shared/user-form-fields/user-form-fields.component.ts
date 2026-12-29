@@ -8,17 +8,22 @@ import { FormsModule } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule],
   template: `
-    <form class="user-form" (ngSubmit)="submit.emit()">
+    <form class="user-form" #form="ngForm" (ngSubmit)="submit.emit()">
       <div class="form-field">
         <label>First Name</label>
         <input
           type="text"
           name="firstName"
-          [(ngModel)]="firstName"
+          [ngModel]="firstName"
+          (ngModelChange)="firstNameChange.emit($event)"
+          #firstNameModel="ngModel"
           required
           maxlength="100"
         />
-        <div *ngIf="firstName.length === 0" class="field-error">
+        <div
+          *ngIf="firstNameModel.invalid && (firstNameModel.dirty || firstNameModel.touched)"
+          class="field-error"
+        >
           First name is required (max 100 characters).
         </div>
       </div>
@@ -27,11 +32,16 @@ import { FormsModule } from '@angular/forms';
         <input
           type="text"
           name="lastName"
-          [(ngModel)]="lastName"
+          [ngModel]="lastName"
+          (ngModelChange)="lastNameChange.emit($event)"
+          #lastNameModel="ngModel"
           required
           maxlength="100"
         />
-        <div *ngIf="lastName.length === 0" class="field-error">
+        <div
+          *ngIf="lastNameModel.invalid && (lastNameModel.dirty || lastNameModel.touched)"
+          class="field-error"
+        >
           Last name is required (max 100 characters).
         </div>
       </div>
@@ -40,17 +50,22 @@ import { FormsModule } from '@angular/forms';
         <input
           type="email"
           name="email"
-          [(ngModel)]="email"
+          [ngModel]="email"
+          (ngModelChange)="emailChange.emit($event)"
+          #emailModel="ngModel"
           required
           email
           maxlength="254"
         />
-        <div *ngIf="email.length === 0" class="field-error">
+        <div
+          *ngIf="emailModel.invalid && (emailModel.dirty || emailModel.touched)"
+          class="field-error"
+        >
           A valid email address is required (max 254 characters).
         </div>
       </div>
       <div class="form-actions">
-        <button type="submit" [disabled]="!firstName || !lastName || !email || loading">{{ buttonLabel }}</button>
+        <button type="submit" [disabled]="form.invalid || loading">{{ buttonLabel }}</button>
         <button type="button" class="secondary" (click)="cancel.emit()" *ngIf="showCancel">Cancel</button>
       </div>
     </form>
@@ -113,6 +128,9 @@ export class UserFormFieldsComponent {
   @Input() buttonLabel = 'Save';
   @Input() showCancel = true;
 
+  @Output() firstNameChange = new EventEmitter<string>();
+  @Output() lastNameChange = new EventEmitter<string>();
+  @Output() emailChange = new EventEmitter<string>();
   @Output() submit = new EventEmitter<void>();
   @Output() cancel = new EventEmitter<void>();
 }

@@ -26,6 +26,14 @@ export interface UserFormState {
   email: string;
 }
 
+export function createIdempotencyKey(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 @Injectable({ providedIn: 'root' })
 export class UserFormStore {
   private readonly api = inject(UsersApi);
@@ -51,6 +59,30 @@ export class UserFormStore {
     this.idempotencyKey.set(null);
   };
 
+  loadForEdit = async (id: string): Promise<void> => {
+    this.setMode({
+      type: 'edit',
+      id,
+      original: {
+        id,
+        firstName: '',
+        lastName: '',
+        email: '',
+        createdAt: '',
+        updatedAt: '',
+      },
+    });
+    this.loading.set(true);
+    try {
+      const user = await firstValueFrom(this.api.getUser(id));
+      this.setMode({ type: 'edit', id, original: user });
+    } catch (err) {
+      this.error.set(err as ApiError);
+    } finally {
+      this.loading.set(false);
+    }
+  };
+
   setField = (field: keyof UserFormState, value: string): void => {
     this.form.update((f) => ({ ...f, [field]: value }));
   };
@@ -73,7 +105,7 @@ export class UserFormStore {
 
     try {
       if (currentMode.type === 'create') {
-        const key = crypto.randomUUID();
+        const key = createIdempotencyKey();
         this.idempotencyKey.set(key);
         const result = await firstValueFrom(this.api.createUser(payload, key));
         return result ?? null;
