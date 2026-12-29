@@ -27,6 +27,9 @@ import { LoadingSpinnerComponent } from '../shared/loading-spinner/loading-spinn
         [firstName]="store.form().firstName"
         [lastName]="store.form().lastName"
         [email]="store.form().email"
+        (firstNameChange)="store.setField('firstName', $event)"
+        (lastNameChange)="store.setField('lastName', $event)"
+        (emailChange)="store.setField('email', $event)"
         [loading]="store.loading()"
         [buttonLabel]="isCreate() ? 'Create' : 'Update'"
         [showCancel]="true"
@@ -60,18 +63,7 @@ export class UserFormComponent implements OnInit {
     const isEditRoute = this.route.snapshot.routeConfig?.path === ':id/edit';
 
     if (id && isEditRoute) {
-      this.store.setMode({
-        type: 'edit',
-        id,
-        original: {
-          id,
-          firstName: this.store.form().firstName,
-          lastName: this.store.form().lastName,
-          email: this.store.form().email,
-          createdAt: '',
-          updatedAt: '',
-        },
-      });
+      void this.store.loadForEdit(id);
     } else {
       this.store.setMode({ type: 'create' });
     }
