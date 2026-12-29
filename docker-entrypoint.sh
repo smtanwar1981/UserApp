@@ -4,7 +4,9 @@
 # NOTE: This file MUST use Unix line endings (LF). Windows CRLF line endings
 # will cause "no such file or directory" when the container tries to execute it.
 mkdir -p /usr/share/nginx/html/assets
-sed "s|\${API_BASE_URL}|${API_BASE_URL:-}|g" \
+sed \
+  -e "s|\${API_BASE_URL}|${API_BASE_URL:-}|g" \
+  -e "s|\${API_KEY}|${API_KEY:-}|g" \
   /usr/share/nginx/html/runtime-config.template.json \
   > /usr/share/nginx/html/assets/runtime-config.json
 
