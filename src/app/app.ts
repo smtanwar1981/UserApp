@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { AppLogger } from './core/logging/app-logger';
 
 @Component({
   selector: 'app-root',
@@ -43,4 +44,10 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     `,
   ],
 })
-export class AppComponent {}
+export class AppComponent {
+  private readonly logger = inject(AppLogger);
+
+  constructor() {
+    this.logger.info('UserApp started');
+  }
+}
