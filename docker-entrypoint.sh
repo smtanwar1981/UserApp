@@ -7,6 +7,7 @@ mkdir -p /usr/share/nginx/html/assets
 sed \
   -e "s|\${API_BASE_URL}|${API_BASE_URL:-}|g" \
   -e "s|\${API_KEY}|${API_KEY:-}|g" \
+  -e "s|\${LOG_PUBLISHER_URL}|${LOG_PUBLISHER_URL:-/logs}|g" \
   /usr/share/nginx/html/runtime-config.template.json \
   > /usr/share/nginx/html/assets/runtime-config.json
 

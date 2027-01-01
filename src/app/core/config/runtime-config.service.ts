@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 export interface RuntimeConfig {
   apiBaseUrl: string;
   apiKey: string;
+  logPublisherUrl?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -14,6 +15,7 @@ export class RuntimeConfigService {
 
   readonly apiBaseUrl = signal<string>('');
   readonly apiKey = signal<string>('');
+  readonly logPublisherUrl = signal<string>('');
 
   load(): Promise<void> {
     return firstValueFrom(
@@ -23,6 +25,7 @@ export class RuntimeConfigService {
         if (config) {
           this.apiBaseUrl.set(config.apiBaseUrl ?? '');
           this.apiKey.set(config.apiKey ?? '');
+          this.logPublisherUrl.set(config.logPublisherUrl ?? '');
         }
       })
       .catch((err) => {
